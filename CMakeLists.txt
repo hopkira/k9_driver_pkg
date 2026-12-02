@@ -28,15 +28,16 @@ target_include_directories(k9_roboclaw_hardware PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-ament_target_dependencies(k9_roboclaw_hardware
-  hardware_interface
-  pluginlib
-  rclcpp
-  rclcpp_lifecycle
-  sensor_msgs
-  diagnostic_msgs
-  std_msgs
-  std_srvs
+target_link_libraries(k9_roboclaw_hardware
+  PUBLIC
+    hardware_interface::hardware_interface
+    pluginlib::pluginlib
+    rclcpp::rclcpp
+    rclcpp_lifecycle::rclcpp_lifecycle
+    ${sensor_msgs_TARGETS}
+    ${diagnostic_msgs_TARGETS}
+    ${std_msgs_TARGETS}
+    ${std_srvs_TARGETS}
 )
 
 pluginlib_export_plugin_description_file(hardware_interface k9_roboclaw_hardware.xml)
